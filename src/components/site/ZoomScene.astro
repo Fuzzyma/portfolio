@@ -67,8 +67,9 @@ const start = (zoom: number, i: number) =>
               first,
               still,
               after: frames[i - 1]?.zoom === zoom,
+              final: play && frames[i - 1]?.zoom !== zoom && zoom === end && i > 0,
             }}
-            style={`--zoom: ${zoom}; --at: ${start(zoom, i).toFixed(4)}`}
+            style={`--zoom: ${zoom}; --at: ${start(zoom, i).toFixed(4)}; --fade: ${Math.max(0.05, Math.min(0.3, 1 - start(zoom, i))).toFixed(4)}`}
           />
         );
       })
@@ -184,16 +185,18 @@ const start = (zoom: number, i: number) =>
   .ready img {
     display: block;
     scale: calc(pow(var(--end), var(--p)) / var(--zoom));
-    /* Fully there when the zoom reaches the frame's own level. */
-    opacity: clamp(0, calc((var(--p) - var(--at)) / 0.04 + 1), 1);
+    /* Fades in over the next stretch of the zoom (`--fade`), starting at the
+       frame's own level. From there on it covers the whole picture. */
+    opacity: clamp(0, calc((var(--p) - var(--at)) / var(--fade)), 1);
   }
 
   .ready img.first {
     opacity: 1;
   }
 
-  /* The frame with something selected follows when the zoom is done. */
-  .ready img.after {
+  /* The frame at the last zoom level fades in while the zoom comes to rest,
+     and the one with something selected follows when the zoom is done. */
+  .ready img:is(.final, .after) {
     opacity: 0;
   }
 
@@ -201,8 +204,13 @@ const start = (zoom: number, i: number) =>
     animation: play 2.8s cubic-bezier(0.5, 0, 0.2, 1) both;
   }
 
+  .playing img.final {
+    animation: appear 0.7s 2.4s ease-in-out both;
+    opacity: 1;
+  }
+
   .playing img.after {
-    animation: appear 0.4s 3s both;
+    animation: appear 0.6s 3.3s ease-in-out both;
     opacity: 1;
   }
 
