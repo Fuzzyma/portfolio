@@ -14,7 +14,7 @@ import svelte from "@astrojs/svelte";
 export default defineConfig({
   site: "https://fuzzyma.de/",
   integrations: [
-    sitemap({ filter: (page) => !/\/(impressum|v[2-9])\b/.test(page) }),
+    sitemap({ filter: (page) => !page.includes("/impressum") }),
     robotsTxt({
       sitemap: [
         "https://fuzzyma.de/sitemap-index.xml",

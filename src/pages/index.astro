@@ -20,6 +20,30 @@ import {
 
 export const prerender = true;
 
+// A few more facts than the shared list has.
+const moreTexts: Record<string, string> = {
+  Packmatic:
+    "An internal platform that handles the business logic behind their daily work, from the packaging specification to the order. Some tasks went from hours or even days to minutes.",
+  YPOG: "A web app for the tax returns of investment funds. I turned the legal requirements into forms that are easy to understand and quick to fill out.",
+};
+const more = moreWork.map((work) => ({
+  ...work,
+  text: moreTexts[work.name] ?? work.text,
+}));
+
+const stack = [
+  "TypeScript",
+  "Vue",
+  "Nuxt",
+  "Go",
+  "Node.js",
+  "PHP",
+  "Laravel",
+  "PostgreSQL",
+  "WebGL",
+  "SVG",
+];
+
 const title =
   "Ulrich-Matthias Schäfer | Product Engineer and maintainer of SVG.js";
 const description =
@@ -46,8 +70,11 @@ const description =
           <h1>Ulrich-Matthias Schäfer</h1>
           <p class="tagline">From idea to working product.</p>
           <p class="lead">
-            Product Engineer and maintainer of <a href="#open-source">SVG.js</a>.
-            I find work nobody wants to do - and make software do it 🤓
+            Product Engineer and maintainer of
+            <a class="svgjs-link" href="#open-source"
+              ><Icon name="svgjs" />SVG.js</a
+            >. 
+            I find work nobody wants to do - and make software do it.
           </p>
           <div class="actions">
             <a class="button" href={LINKS.booking}>Tell me about your idea</a>
@@ -61,7 +88,7 @@ const description =
           <img
             src="/profile/profile-1000.webp"
             srcset="/profile/profile-560.webp 840w, /profile/profile-1000.webp 1500w"
-            sizes="(min-width: 60rem) 49rem, 42rem"
+            sizes="(min-width: 60rem) 36rem, 33rem"
             width="1500"
             height="1000"
             alt="Ulrich-Matthias Schäfer"
@@ -79,10 +106,25 @@ const description =
         I get annoyed easily. Turns out that's a pretty good skill for building
         products.
       </p>
-      <p class="measure">
-        A task that eats up whole days? A form only lawyers understand? I want to
-        know why it's like that. And then I build something better.
-      </p>
+      <div class="about-text">
+        <p>
+          A task that eats up whole days? A form only lawyers understand? I want
+          to know why it's like that. And then I build something better.
+        </p>
+        <p>
+          I won't just take your ticket and type it down. I ask why, I have
+          opinions and I'll tell you when I think we are building the wrong
+          thing. (I also know when I've lost a fight.)
+        </p>
+        <p>
+          And AI? Yes, I use it a lot. But if a small boring script does the job,
+          you get the small boring script.
+        </p>
+        <p class="stack">
+          I've been building web apps for more than ten years. Mostly with
+          {stack.join(", ")}.
+        </p>
+      </div>
     </section>
 
     <section class="on-dark oss" id="open-source" aria-labelledby="oss-title">
@@ -148,6 +190,11 @@ const description =
                 >talked about it at JSNation</a
               >.
             </p>
+            <h3>Teaching</h3>
+            <p>
+              I taught HTML, CSS, JavaScript and PHP at
+              <a href="https://mediaproject.de">media project academy</a>.
+            </p>
           </div>
           <div>
             <h3>Some of my merged PRs</h3>
@@ -192,6 +239,7 @@ const description =
         </div>
         <ZoomScene
           frames={seatFrames}
+          play
           origin="80% 50%"
           width={1600}
           height={1200}
@@ -220,6 +268,7 @@ const description =
         </div>
         <ZoomScene
           frames={treeFrames}
+          play
           origin="55.208% 48.016%"
           width={1280}
           height={960}
@@ -248,7 +297,8 @@ const description =
             place.
           </p>
           <p>
-            I led the frontend and worked on the drawing and measuring tools.
+            I led the frontend, worked on the drawing and measuring tools and
+            coached the team in Vue 3.
           </p>
         </div>
         <div class="selection"><Blueprint /></div>
@@ -256,7 +306,7 @@ const description =
 
       <div class="more">
         {
-          moreWork.map(({ name, url, logo, text }) => (
+          more.map(({ name, url, logo, text }) => (
             <article>
               <h3>
                 <ClientName name={name} url={url} logo={logo} />
@@ -289,22 +339,6 @@ const description =
         </ul>
       </div>
     </section>
-
-    <section class="wrap how" aria-labelledby="how-title">
-      <h2 id="how-title" class="statement">
-        I won't just take your ticket and type it down.
-      </h2>
-      <div class="how-text">
-        <p>
-          I ask why, I have opinions and I'll tell you when I think we are
-          building the wrong thing. (I also know when I've lost a fight.)
-        </p>
-        <p>
-          And AI? Yes, I use it a lot. But if a small boring script does the job,
-          you get the small boring script.
-        </p>
-      </div>
-    </section>
   </main>
 
   <div class="on-dark close">
@@ -312,7 +346,7 @@ const description =
       <img
         src="/profile/profile_smile-1000.webp"
         srcset="/profile/profile_smile-560.webp 840w, /profile/profile_smile-1000.webp 1500w"
-        sizes="36rem"
+        sizes="30rem"
         width="1500"
         height="1000"
         loading="lazy"
@@ -327,6 +361,10 @@ const description =
           <a class="button" href={LINKS.booking}>Tell me about it</a>
           <a href={LINKS.email}>mail@fuzzyma.de</a>
         </div>
+        <p class="also">
+          Still stuck on Vue 2? I move codebases to Vue 3:
+          <a href="https://migrate-vue.com">migrate-vue.com</a>
+        </p>
       </div>
     </section>
     <SiteFooter />
@@ -337,8 +375,13 @@ const description =
   /* Hero */
   .hero {
     position: relative;
-    /* The curve may run out of the side, the portrait hangs out of the bottom. */
+    /* The curve may run out of the side. */
     overflow-x: clip;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .hero :global(.curve) {
+    width: clamp(26rem, 44vw, 44rem);
   }
 
   .hero .wrap {
@@ -379,36 +422,49 @@ const description =
 
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 26rem;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 2rem 4rem;
     align-items: end;
   }
 
+  /* The top padding keeps the text clear of the curve. */
   .hero-text {
-    padding-block: clamp(14rem, 21vw, 22rem) 5.5rem;
+    padding-block: clamp(9rem, 14vw, 13rem) 2.25rem;
   }
 
   h1 {
-    font-size: 1.25rem;
+    font-size: 1.0625rem;
     line-height: 1.4;
     color: var(--pale);
   }
 
   .tagline {
-    margin-top: 0.75rem;
-    font-size: clamp(2.5rem, 1.25rem + 4vw, 4.5rem);
+    margin-top: 0.5rem;
+    font-size: clamp(2rem, 1.25rem + 2.2vw, 3.125rem);
     font-weight: 500;
-    line-height: 1.06;
-    letter-spacing: -0.028em;
+    line-height: 1.1;
+    letter-spacing: -0.024em;
     text-wrap: balance;
   }
 
   .lead {
-    margin-top: 1.5rem;
-    max-width: 34rem;
-    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+    margin-top: 1.25rem;
+    max-width: 31rem;
+    font-size: 1.125rem;
     line-height: 1.5;
     color: var(--on-dark-muted);
+  }
+
+  .svgjs-link {
+    white-space: nowrap;
+  }
+
+  .svgjs-link :global(svg) {
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    margin-right: 0.3em;
+    vertical-align: -0.2em;
   }
 
   .actions {
@@ -416,7 +472,7 @@ const description =
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem 1.75rem;
-    margin-top: 2.25rem;
+    margin-top: 1.75rem;
   }
 
   .actions a:not(.button) {
@@ -428,6 +484,7 @@ const description =
     text-decoration-color: var(--line);
   }
 
+  /* Never taller than the screen, so the whole picture shows without scrolling. */
   .actions :global(svg) {
     flex: none;
     width: 1.25rem;
@@ -436,7 +493,7 @@ const description =
 
   .portrait {
     position: relative;
-    margin-bottom: -7.5rem;
+    width: clamp(15rem, (100svh - 12rem) * 0.8, 22rem);
   }
 
   .portrait img {
@@ -449,21 +506,21 @@ const description =
   }
 
   .portrait figcaption {
-    margin-top: 0.75rem;
+    margin-top: 0.625rem;
     font-size: 0.9375rem;
     line-height: 1.5;
-    color: var(--muted);
+    color: var(--on-dark-muted);
   }
 
   /* Shared text styles */
   h2 {
-    font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.625rem);
+    font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
     line-height: 1.15;
     letter-spacing: -0.022em;
   }
 
   h3 {
-    font-size: 1.375rem;
+    font-size: 1.1875rem;
     line-height: 1.3;
     letter-spacing: -0.01em;
   }
@@ -474,15 +531,11 @@ const description =
   }
 
   .statement {
-    font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.625rem);
+    font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
     font-weight: 550;
-    line-height: 1.2;
-    letter-spacing: -0.022em;
+    line-height: 1.25;
+    letter-spacing: -0.018em;
     text-wrap: balance;
-  }
-
-  .measure {
-    max-width: 38rem;
   }
 
   .client {
@@ -496,21 +549,31 @@ const description =
 
   /* About */
   .about {
-    padding-block: 6rem 0;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1.5rem clamp(2.5rem, 6vw, 5rem);
+    padding-block: clamp(3.5rem, 7vw, 5.5rem) 0;
   }
 
-  .about > * {
-    max-width: min(38rem, 100% - 30rem);
+  .about-text {
+    max-width: 38rem;
   }
 
-  .about .measure {
+  .about-text p + p {
+    margin-top: 1rem;
+  }
+
+  .about-text .stack {
     margin-top: 1.5rem;
-    font-size: 1.1875rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.9375rem;
+    color: var(--muted);
   }
 
   /* Work */
   .work {
-    padding-block: clamp(5rem, 10vw, 8.5rem);
+    padding-block: clamp(4rem, 8vw, 6.5rem);
   }
 
   .work h2 {
@@ -526,8 +589,8 @@ const description =
   }
 
   .feature h3 {
-    font-size: 1.75rem;
-    letter-spacing: -0.018em;
+    font-size: 1.375rem;
+    letter-spacing: -0.014em;
   }
 
   .feature p:not(.client),
@@ -586,18 +649,18 @@ const description =
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 2rem clamp(2.5rem, 6vw, 5rem);
-    padding-block: clamp(4rem, 8vw, 6.5rem);
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
   }
 
   .big-list {
-    font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.5rem);
-    line-height: 1.45;
+    font-size: 1.125rem;
+    line-height: 1.5;
     color: var(--muted);
   }
 
   .big-list li {
     text-wrap: pretty;
-    padding-block: 1.5rem;
+    padding-block: 1.125rem;
     border-top: 1px solid #c3d2e2;
   }
 
@@ -615,28 +678,15 @@ const description =
     color: var(--text);
   }
 
-  /* How I work */
-  .how {
-    padding-block: clamp(5rem, 10vw, 8.5rem);
-  }
-
-  .how-text {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem clamp(2.5rem, 6vw, 5rem);
-    margin-top: 1.75rem;
-    font-size: 1.1875rem;
-  }
-
   /* Open source */
   .oss {
-    margin-top: clamp(5rem, 9vw, 7.5rem);
-    padding-block: clamp(4rem, 8vw, 6.5rem);
+    margin-top: clamp(4rem, 8vw, 6rem);
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
   }
 
   .svgjs-intro {
     display: grid;
-    grid-template-columns: clamp(9rem, 22vw, 17rem) minmax(0, 1fr);
+    grid-template-columns: clamp(8rem, 17vw, 13rem) minmax(0, 1fr);
     gap: 1.5rem clamp(2rem, 6vw, 5rem);
     align-items: center;
   }
@@ -647,8 +697,7 @@ const description =
   }
 
   .svgjs-tagline {
-    margin-top: 0.75rem;
-    font-size: 1.1875rem;
+    margin-top: 0.625rem;
     color: var(--on-dark-muted);
   }
 
@@ -670,10 +719,10 @@ const description =
 
   dd {
     margin: 0;
-    font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+    font-size: clamp(1.625rem, 1.375rem + 0.9vw, 2.125rem);
     font-weight: 500;
     line-height: 1.2;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
     color: var(--pale);
   }
 
@@ -752,13 +801,27 @@ const description =
     object-fit: contain;
   }
 
+  .oss-more p + h3 {
+    margin-top: 2rem;
+  }
+
+  .also {
+    margin-top: 1.75rem;
+    font-size: 0.9375rem;
+    color: var(--on-dark-muted);
+  }
+
+  .also a {
+    text-decoration-color: var(--line);
+  }
+
   /* Contact */
   .contact {
     display: grid;
-    grid-template-columns: 19rem minmax(0, 1fr);
+    grid-template-columns: 15rem minmax(0, 1fr);
     gap: 2.5rem clamp(2.5rem, 6vw, 5rem);
     align-items: center;
-    padding-block: clamp(4rem, 8vw, 6.5rem);
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
   }
 
   .contact img {
@@ -772,20 +835,11 @@ const description =
 
   @media (max-width: 60rem) {
     .hero-grid {
-      grid-template-columns: minmax(0, 1fr) 17rem;
       gap: 2rem 2.5rem;
     }
 
     .portrait {
-      margin-bottom: -5rem;
-    }
-
-    .about > * {
-      max-width: 38rem;
-    }
-
-    .about {
-      padding-top: 8rem;
+      width: clamp(13rem, (100svh - 12rem) * 0.8, 16rem);
     }
   }
 
@@ -793,7 +847,7 @@ const description =
     .hero-grid,
     .feature,
     .split,
-    .how-text,
+    .about,
     .more,
     .svgjs-intro,
     .oss-more,
@@ -803,7 +857,7 @@ const description =
     }
 
     .hero-text {
-      padding-block: 10rem 1rem;
+      padding-block: 10rem 0.5rem;
     }
 
     .hero .button {
@@ -812,12 +866,7 @@ const description =
     }
 
     .portrait {
-      width: min(100%, 22rem);
-      margin-bottom: -6rem;
-    }
-
-    .about {
-      padding-top: 9rem;
+      width: min(100%, 20rem);
     }
 
     .flipped > :first-child {
