@@ -1,0 +1,82 @@
+---
+import LegalPage from "../../components/site/LegalPage.astro";
+
+export const prerender = true;
+---
+
+<LegalPage
+  lang="en"
+  path="/datenschutz"
+  heading="Privacy"
+  description="Privacy policy of fuzzyma.de"
+>
+  <p>
+    In short: this website sets no cookies, uses no tracking and loads nothing
+    from other servers. There are no forms.
+  </p>
+
+  <h2>Who is responsible</h2>
+  <address>
+    Ulrich-Matthias Schäfer<br />
+    Fischerstraße 38<br />
+    17438 Wolgast<br />
+    Germany<br />
+    Email: <a href="mailto:mail@fuzzyma.de">mail@fuzzyma.de</a>
+  </address>
+
+  <h2>Hosting and server logs</h2>
+  <p>
+    The website is hosted by Netlify, Inc. (San Francisco, USA). When you open
+    a page, your browser sends technically necessary data to Netlify: your IP
+    address, date and time, the address you opened, the page you came from, and
+    details about your browser and operating system.
+  </p>
+  <p>
+    Netlify stores this data in server logs to deliver the website and to
+    protect it against attacks. According to Netlify, the logs are deleted
+    after less than 30 days. I don't analyse them and I don't combine them with
+    other data.
+  </p>
+  <p>
+    The legal basis is Art. 6 (1) (f) GDPR. My legitimate interest is to provide
+    the website safely and reliably. Netlify processes the data on my behalf
+    (Art. 28 GDPR). Data may be transferred to the USA in the process. Netlify
+    bases this on the standard contractual clauses of the EU Commission.
+  </p>
+
+  <h2>Email</h2>
+  <p>
+    If you write me an email, I process your address and the content of your
+    message to answer you. The legal basis is Art. 6 (1) (b) GDPR if it is
+    about a project, otherwise Art. 6 (1) (f) GDPR. I delete the messages when I
+    no longer need them and no law requires me to keep them.
+  </p>
+
+  <h2>Links to other sites</h2>
+  <p>
+    The website links to other sites, for example cal.com for appointments,
+    LinkedIn and GitHub. Data only goes there when you click a link. From then
+    on, the privacy policy of that provider applies.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>You have the right to:</p>
+  <ul>
+    <li>access to your stored data (Art. 15 GDPR)</li>
+    <li>rectification (Art. 16 GDPR)</li>
+    <li>erasure (Art. 17 GDPR)</li>
+    <li>restriction of processing (Art. 18 GDPR)</li>
+    <li>data portability (Art. 20 GDPR)</li>
+    <li>object to the processing (Art. 21 GDPR)</li>
+  </ul>
+  <p>
+    Just write me an email. You can also complain to a data protection
+    authority, for example the State Commissioner for Data Protection and
+    Freedom of Information of Mecklenburg-Vorpommern.
+  </p>
+
+  <p class="note">
+    Last updated: December 2026. This is a translation. The German version is
+    the one that counts.
+  </p>
+</LegalPage>

@@ -1,0 +1,27 @@
+---
+import LegalPage from "../components/site/LegalPage.astro";
+
+export const prerender = true;
+---
+
+<LegalPage
+  lang="de"
+  path="/impressum"
+  heading="Impressum"
+  description="Impressum von fuzzyma.de"
+>
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <address>
+    Ulrich-Matthias Schäfer<br />
+    Fischerstraße 38<br />
+    17438 Wolgast<br />
+    Deutschland
+  </address>
+  <h2>Kontakt</h2>
+  <p>E-Mail: <a href="mailto:mail@fuzzyma.de">mail@fuzzyma.de</a></p>
+  <h2>Umsatzsteuer-ID</h2>
+  <p>
+    Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:<br />
+    DE337649700
+  </p>
+</LegalPage>

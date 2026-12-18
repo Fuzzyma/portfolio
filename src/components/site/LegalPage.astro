@@ -1,0 +1,144 @@
+---
+// Shared frame of the legal pages (Impressum, Datenschutz), which exist in
+// German and English. `path` is the page's address without the language part.
+import BasicLayout from "../../layouts/BasicLayout.astro";
+import { homePath } from "../../lib/copy";
+import SiteFooter from "./SiteFooter.astro";
+
+interface Props {
+  lang: "de" | "en";
+  path: string;
+  heading: string;
+  description: string;
+}
+
+const { lang, path, heading, description } = Astro.props;
+const languages = [
+  { code: "de", label: "Deutsch", href: path },
+  { code: "en", label: "English", href: `/en${path}` },
+];
+---
+
+<BasicLayout
+  title={`${heading} | Ulrich-Matthias Schäfer`}
+  description={description}
+  lang={lang}
+  alternates={{ de: path, en: `/en${path}` }}
+  noindex
+>
+  <div class="page on-dark">
+    <main class="wrap legal">
+      <div class="top">
+        <a class="home" href={homePath[lang]}>fuzzyma.de</a>
+        <nav aria-label={lang === "de" ? "Sprache" : "Language"}>
+          {
+            languages.map(({ code, label, href }) => (
+              <a
+                href={href}
+                lang={code}
+                hreflang={code}
+                aria-current={code === lang ? "page" : undefined}
+              >
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+      <h1>{heading}</h1>
+      <slot />
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BasicLayout>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+    padding-bottom: 4rem;
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0 1.5rem;
+    margin-block: 1.25rem clamp(2rem, 6vw, 4rem);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .top a {
+    display: inline-block;
+    padding-block: 0.5rem;
+    text-decoration: none;
+  }
+
+  .top a:hover {
+    text-decoration: underline;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  nav a:not([aria-current]) {
+    color: var(--on-dark-muted);
+  }
+
+  nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 0.3em;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  /* The text comes from the pages, so these rules reach into the slot. */
+  .legal :global(h2) {
+    margin-block: 2.25rem 0.5rem;
+    font-size: 1.1875rem;
+  }
+
+  .legal :global(address) {
+    font-style: normal;
+  }
+
+  .legal :global(:is(p, address, ul)) {
+    max-width: 40rem;
+  }
+
+  .legal :global(:is(p, ul) + :is(p, ul)),
+  .legal :global(h1 + p) {
+    margin-top: 0.75rem;
+  }
+
+  .legal :global(h1 + p) {
+    margin-top: 1.5rem;
+  }
+
+  .legal :global(ul) {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .legal :global(p.note) {
+    margin-top: 2.5rem;
+    color: var(--on-dark-muted);
+  }
+</style>

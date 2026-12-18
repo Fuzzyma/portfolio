@@ -53,7 +53,7 @@ export function buildVCard(
 
   if (fixed.bio) {
     lines.push(
-      `NOTE:${escapeVCardValue("Freelance Frontend Developer & Consultant")}`,
+      `NOTE:${escapeVCardValue("Product Engineer | Maintainer of SVG.js")}`,
     );
   }
 

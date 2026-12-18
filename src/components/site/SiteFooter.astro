@@ -1,0 +1,50 @@
+---
+import { LINKS } from "../../lib/constants";
+import { copy, type Lang } from "../../lib/copy";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+const { vcard, legal, privacy } = copy[lang].footer;
+---
+
+<footer class="wrap">
+  <p>&copy; {new Date().getFullYear()} Ulrich-Matthias Schäfer</p>
+  <ul>
+    <li><a href={LINKS.linkedin}>LinkedIn</a></li>
+    <li><a href={LINKS.github}>GitHub</a></li>
+    <li><a href={LINKS.bluesky}>Bluesky</a></li>
+    <li><a href="https://migrate-vue.com">migrate-vue.com</a></li>
+    <li><a href="/vcard">{vcard}</a></li>
+    <li><a href={legal.href}>{legal.label}</a></li>
+    <li><a href={privacy.href}>{privacy.label}</a></li>
+  </ul>
+</footer>
+
+<style>
+  footer {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem 2.5rem;
+    padding-block: 2rem;
+    font-size: 0.9375rem;
+    color: var(--on-dark-muted);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    text-decoration-color: var(--steel);
+  }
+</style>

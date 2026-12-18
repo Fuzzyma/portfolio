@@ -1,0 +1,63 @@
+---
+// A made-up floor plan with one room being measured. Decorative.
+const corners = [
+  [300, 60],
+  [580, 60],
+  [580, 270],
+  [300, 270],
+];
+---
+
+<svg
+  class="blueprint"
+  viewBox="0 0 640 460"
+  aria-hidden="true"
+  focusable="false"
+  fill="none"
+>
+  <rect width="640" height="460" fill="#111e30"></rect>
+  <g stroke="#1b2d44">
+    {Array.from({ length: 15 }, (_, i) => <path d={`M${40 * (i + 1)} 0V460`} />)}
+    {Array.from({ length: 11 }, (_, i) => <path d={`M0 ${40 * (i + 1)}H640`} />)}
+  </g>
+
+  <path
+    d="M60 60H580V400H60Z M72 72V388H568V72Z"
+    fill="#80a6cc"
+    fill-rule="evenodd"></path>
+  <path
+    d="M294 72V150M294 212V276M72 270H150M206 270H440M502 270H568M390 276V300M390 356V388"
+    stroke="#80a6cc"
+    stroke-width="8"></path>
+  <g stroke="#63809e" stroke-width="1.5">
+    <path d="M294 150H232A62 62 0 0 0 294 212"></path>
+    <path d="M150 270V326A56 56 0 0 0 206 270"></path>
+    <path d="M502 270V332A62 62 0 0 1 440 270"></path>
+    <path d="M390 356H334A56 56 0 0 1 390 300"></path>
+  </g>
+  <g stroke="#111e30" stroke-width="5">
+    <path d="M120 66H220M380 66H500M66 130V210M574 120V210M140 394H250M450 394H530"
+    ></path>
+  </g>
+
+  <path
+    d="M300 60H580V270H300Z"
+    fill="#c5def6"
+    fill-opacity="0.2"
+    stroke="#deedff"
+    stroke-width="2.5"></path>
+  <g stroke="#aac5de" stroke-width="1.5">
+    <path d="M300 30H580M300 22V38M580 22V38"></path>
+    <path d="M610 60V270M602 60H618M602 270H618"></path>
+  </g>
+  <g fill="#101d2e" stroke="#deedff" stroke-width="2.5">
+    {corners.map(([x, y]) => <rect x={x - 6} y={y - 6} width="12" height="12" />)}
+  </g>
+</svg>
+
+<style>
+  .blueprint {
+    width: 100%;
+    height: auto;
+  }
+</style>
