@@ -1,79 +1,27 @@
 ---
-import SiteFooter from "../components/site/SiteFooter.astro";
-import BasicLayout from "../layouts/BasicLayout.astro";
+import LegalPage from "../components/site/LegalPage.astro";
 
 export const prerender = true;
 ---
 
-<BasicLayout
-  title="Impressum | Ulrich-Matthias Schäfer"
-  description="Impressum von fuzzyma.de"
+<LegalPage
   lang="de"
-  noindex
+  path="/impressum"
+  heading="Impressum"
+  description="Impressum von fuzzyma.de"
 >
-  <div class="page on-dark">
-    <main class="wrap">
-      <a class="home" href="/">fuzzyma.de</a>
-      <h1>Impressum</h1>
-      <h2>Angaben gemäß § 5 DDG</h2>
-      <address>
-        Ulrich-Matthias Schäfer<br />
-        Fischerstraße 38<br />
-        17438 Wolgast<br />
-        Deutschland
-      </address>
-      <h2>Kontakt</h2>
-      <p>E-Mail: <a href="mailto:mail@fuzzyma.de">mail@fuzzyma.de</a></p>
-      <h2>Umsatzsteuer-ID</h2>
-      <p>
-        Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:<br />
-        DE337649700
-      </p>
-    </main>
-    <SiteFooter />
-  </div>
-</BasicLayout>
-
-<style>
-  .page {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    min-height: 100dvh;
-  }
-
-  main {
-    flex: 1;
-    width: 100%;
-    padding-bottom: 4rem;
-  }
-
-  .home {
-    display: inline-block;
-    margin-block: 1.25rem clamp(2rem, 6vw, 4rem);
-    padding-block: 0.5rem;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    text-decoration: none;
-  }
-
-  .home:hover {
-    text-decoration: underline;
-  }
-
-  h1 {
-    font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.25rem);
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-  }
-
-  h2 {
-    margin-block: 2.25rem 0.5rem;
-    font-size: 1.1875rem;
-  }
-
-  address {
-    font-style: normal;
-  }
-</style>
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <address>
+    Ulrich-Matthias Schäfer<br />
+    Fischerstraße 38<br />
+    17438 Wolgast<br />
+    Deutschland
+  </address>
+  <h2>Kontakt</h2>
+  <p>E-Mail: <a href="mailto:mail@fuzzyma.de">mail@fuzzyma.de</a></p>
+  <h2>Umsatzsteuer-ID</h2>
+  <p>
+    Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:<br />
+    DE337649700
+  </p>
+</LegalPage>

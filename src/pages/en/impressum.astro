@@ -1,0 +1,31 @@
+---
+import LegalPage from "../../components/site/LegalPage.astro";
+
+export const prerender = true;
+---
+
+<LegalPage
+  lang="en"
+  path="/impressum"
+  heading="Legal notice"
+  description="Legal notice of fuzzyma.de"
+>
+  <h2>Information according to § 5 DDG</h2>
+  <address>
+    Ulrich-Matthias Schäfer<br />
+    Fischerstraße 38<br />
+    17438 Wolgast<br />
+    Germany
+  </address>
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:mail@fuzzyma.de">mail@fuzzyma.de</a></p>
+  <h2>VAT ID</h2>
+  <p>
+    VAT identification number according to § 27a of the German VAT Act
+    (Umsatzsteuergesetz):<br />
+    DE337649700
+  </p>
+  <p class="note">
+    This is a translation. The German version is the one that counts.
+  </p>
+</LegalPage>
