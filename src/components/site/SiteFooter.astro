@@ -1,5 +1,13 @@
 ---
 import { LINKS } from "../../lib/constants";
+import { copy, type Lang } from "../../lib/copy";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+const { vcard, legal, privacy } = copy[lang].footer;
 ---
 
 <footer class="wrap">
@@ -9,9 +17,9 @@ import { LINKS } from "../../lib/constants";
     <li><a href={LINKS.github}>GitHub</a></li>
     <li><a href={LINKS.bluesky}>Bluesky</a></li>
     <li><a href="https://migrate-vue.com">migrate-vue.com</a></li>
-    <li><a href="/vcard">Contact card</a></li>
-    <li><a href="/impressum">Impressum</a></li>
-    <li><a href="/datenschutz">Datenschutz</a></li>
+    <li><a href="/vcard">{vcard}</a></li>
+    <li><a href={legal.href}>{legal.label}</a></li>
+    <li><a href={privacy.href}>{privacy.label}</a></li>
   </ul>
 </footer>
 

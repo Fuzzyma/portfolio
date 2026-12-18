@@ -2,6 +2,7 @@
 // Shared frame of the legal pages (Impressum, Datenschutz), which exist in
 // German and English. `path` is the page's address without the language part.
 import BasicLayout from "../../layouts/BasicLayout.astro";
+import { homePath } from "../../lib/copy";
 import SiteFooter from "./SiteFooter.astro";
 
 interface Props {
@@ -22,12 +23,13 @@ const languages = [
   title={`${heading} | Ulrich-Matthias Schäfer`}
   description={description}
   lang={lang}
+  alternates={{ de: path, en: `/en${path}` }}
   noindex
 >
   <div class="page on-dark">
     <main class="wrap legal">
       <div class="top">
-        <a class="home" href="/">fuzzyma.de</a>
+        <a class="home" href={homePath[lang]}>fuzzyma.de</a>
         <nav aria-label={lang === "de" ? "Sprache" : "Language"}>
           {
             languages.map(({ code, label, href }) => (
@@ -46,7 +48,7 @@ const languages = [
       <h1>{heading}</h1>
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter lang={lang} />
   </div>
 </BasicLayout>
 

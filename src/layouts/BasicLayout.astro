@@ -8,9 +8,17 @@ interface Props {
   description: string;
   lang?: string;
   noindex?: boolean;
+  /** The same page in other languages: language code to path. */
+  alternates?: Record<string, string>;
 }
 
-const { title, description, lang = "en", noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  lang = "en",
+  noindex = false,
+  alternates = {},
+} = Astro.props;
 const site = "https://fuzzyma.de";
 const canonical = new URL(Astro.url.pathname, site).href;
 const image = `${site}/og-image.png`;
@@ -43,6 +51,11 @@ const schema = {
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0c1421" />
     <link rel="canonical" href={canonical} />
+    {
+      Object.entries(alternates).map(([code, path]) => (
+        <link rel="alternate" hreflang={code} href={new URL(path, site).href} />
+      ))
+    }
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="preload"
@@ -55,6 +68,7 @@ const schema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === "de" ? "de_DE" : "en_US"} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
