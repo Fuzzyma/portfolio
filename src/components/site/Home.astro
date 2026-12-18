@@ -814,17 +814,49 @@ const stack = [
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .hero-text {
-      padding-block: 10rem 0.5rem;
+    /* The portrait becomes a small picture next to the name, so the whole
+       introduction fits on the first screen. */
+    .hero-grid {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0 1rem;
+      align-items: center;
+      padding-top: 9.5rem;
+    }
+
+    .hero-text,
+    .portrait {
+      display: contents;
+    }
+
+    .portrait img {
+      grid-area: 1 / 1 / span 2;
+      width: 4.5rem;
+    }
+
+    h1 {
+      grid-area: 1 / 2;
+      align-self: end;
+    }
+
+    .portrait figcaption {
+      grid-area: 2 / 2;
+      align-self: start;
+      margin-top: 0.125rem;
+    }
+
+    .tagline,
+    .lead,
+    .actions {
+      grid-column: 1 / -1;
+    }
+
+    .tagline {
+      margin-top: 1.5rem;
     }
 
     .hero .button {
       flex: 1 0 100%;
       justify-content: center;
-    }
-
-    .portrait {
-      width: min(100%, 20rem);
     }
 
     .flipped > :first-child {

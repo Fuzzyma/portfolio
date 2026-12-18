@@ -105,7 +105,17 @@
       });
     };
 
+    // A finger needs a bigger target than a mouse pointer.
+    if (matchMedia("(pointer: coarse)").matches) {
+      svg.querySelectorAll(".hit").forEach((hit) => hit.setAttribute("r", "20"));
+    }
+
     grips.forEach((grip) => {
+      // Browsers don't reliably honour `touch-action` inside an SVG. Without
+      // this, the page starts to scroll and the drag is cancelled.
+      grip.addEventListener("touchstart", (event) => event.preventDefault(), {
+        passive: false,
+      });
       grip.addEventListener("pointerdown", (event) => {
         event.preventDefault();
         grip.setPointerCapture(event.pointerId);
@@ -152,6 +162,11 @@
   [data-grip] {
     pointer-events: all;
     cursor: grab;
+  }
+
+  /* On every part of a grip, so a finger drags it and does not scroll the page. */
+  [data-grip],
+  [data-grip] * {
     touch-action: none;
   }
 
