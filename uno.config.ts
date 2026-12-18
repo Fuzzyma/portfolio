@@ -1,17 +1,14 @@
 // uno.config.ts
-import { defineConfig, presetUno, presetWebFonts } from "unocss";
+import { defineConfig, presetUno } from "unocss";
 
 export default defineConfig({
-  content: {
-    filesystem: ["src/**/*.{html,js,ts,jsx,tsx,vue,svelte,astro,md,mdx}"],
-  },
   theme: {
     boxShadow: {
       custom: `2px 2px 0`,
       "custom-hover": `1px 1px 0`,
     },
     fontFamily: {
-      sans: ["CabinetGrotesk", "Satoshi"],
+      sans: "Inter",
     },
     gridTemplateRows: {
       "auto-250": "repeat(auto-fill, 250px)",
@@ -59,12 +56,5 @@ export default defineConfig({
   },
   presets: [
     presetUno(),
-    presetWebFonts({
-      provider: "fontshare",
-      fonts: {
-        sans: ["Cabinet Grotesk", "Satoshi"],
-        serif: "Zodiak",
-      },
-    }),
   ],
 });

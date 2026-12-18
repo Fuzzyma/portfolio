@@ -7,7 +7,6 @@ import icon from "astro-icon";
 
 import solidJs from "@astrojs/solid-js";
 import vue from "@astrojs/vue";
-import { remarkReadingTime } from "./src/lib/ remark-reading-time.mjs";
 
 import svelte from "@astrojs/svelte";
 
@@ -15,7 +14,7 @@ import svelte from "@astrojs/svelte";
 export default defineConfig({
   site: "https://fuzzyma.de/",
   integrations: [
-    sitemap(),
+    sitemap({ filter: (page) => !/\/(impressum|v[2-9])\b/.test(page) }),
     robotsTxt({
       sitemap: [
         "https://fuzzyma.de/sitemap-index.xml",
@@ -28,9 +27,6 @@ export default defineConfig({
     icon(),
     svelte(),
   ],
-  markdown: {
-    remarkPlugins: [remarkReadingTime],
-  },
   output: "server",
   adapter: netlify({ edgeMiddleware: true }),
   vite: {

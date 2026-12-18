@@ -1,0 +1,54 @@
+---
+// The name of a client, as their logo if there is one. Goes into a heading.
+import type { Logo } from "../../lib/home";
+
+interface Props {
+  name: string;
+  url?: string;
+  logo?: Logo;
+}
+
+const { name, url, logo } = Astro.props;
+const Tag = url ? "a" : "span";
+---
+
+<Tag href={url} class:list={["client-name", { logo }]}>
+  {
+    logo && (
+      <img
+        src={logo.src}
+        width={logo.width}
+        height={logo.height}
+        alt={logo.mark ? "" : name}
+        style={logo.size && `height: ${logo.size}em`}
+      />
+    )
+  }
+  {(!logo || logo.mark) && name}
+</Tag>
+
+<style>
+  .client-name {
+    color: inherit;
+    text-decoration-color: var(--line);
+  }
+
+  .logo {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.5em;
+    /* Smaller logos keep the same line height as the others. */
+    min-height: 1.6em;
+    text-decoration: none;
+  }
+
+  .logo:hover {
+    text-decoration: underline;
+  }
+
+  img {
+    width: auto;
+    height: 1.6em;
+  }
+</style>

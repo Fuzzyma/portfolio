@@ -1,0 +1,288 @@
+---
+// Zooms through screenshots of the same map while it scrolls past.
+// Every frame is a real render at its own zoom level (`zoom`, 1 = whole map),
+// and `origin` is the point on the map that stays in place.
+// With `reverse` it starts zoomed in and zooms out instead.
+// With `play` the zoom is not tied to scrolling: it plays once, by itself, when
+// the picture comes into view.
+// Without scroll-driven animations (or without scripts, for `play`), or with
+// reduced motion, only the frame it ends on is shown.
+interface Props {
+  frames: { src: string; zoom: number }[];
+  origin: string;
+  alt: string;
+  width: number;
+  height: number;
+  reverse?: boolean;
+  play?: boolean;
+}
+
+const {
+  frames,
+  origin,
+  alt,
+  width,
+  height,
+  reverse = false,
+  play = false,
+} = Astro.props;
+
+const end = frames[frames.length - 1].zoom;
+// The zoom runs from 5% to 85% of the way. If the last two frames have the same
+// zoom, the last one (with something selected) follows shortly after.
+const at = (zoom: number, i: number) =>
+  frames[i - 1]?.zoom === zoom
+    ? 0.9
+    : 0.05 + (0.8 * Math.log(zoom)) / Math.log(end);
+// Reversed, the animations run backwards: a frame fades out where it would
+// have ended its fade-in.
+const fade = 0.02;
+const start = (zoom: number, i: number) =>
+  play
+    ? Math.log(zoom) / Math.log(end)
+    : reverse
+      ? 1 - at(zoom, i) - fade
+      : at(zoom, i);
+---
+
+<div class="frame">
+  <div
+    class:list={["view", { reverse, play }]}
+    style={`--origin: ${origin}; --end: ${end}`}
+  >
+    {
+      frames.map(({ src, zoom }, i) => {
+        const first = i === 0;
+        const last = i === frames.length - 1;
+        const still = reverse ? first : last;
+        return (
+          <img
+            src={src}
+            width={width}
+            height={height}
+            loading="lazy"
+            decoding="async"
+            alt={still ? alt : ""}
+            class:list={{
+              first,
+              still,
+              after: frames[i - 1]?.zoom === zoom,
+            }}
+            style={`--zoom: ${zoom}; --at: ${start(zoom, i).toFixed(4)}`}
+          />
+        );
+      })
+    }
+    {
+      Astro.slots.has("credit") && (
+        <p class="credit">
+          <slot name="credit" />
+        </p>
+      )
+    }
+  </div>
+</div>
+
+<style>
+  .frame {
+    position: relative;
+    border: 1px solid var(--line);
+  }
+
+  /* The corner grips of a selected shape, same as `.selection`. */
+  .frame::after {
+    --grip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='1' y='1' width='8' height='8' fill='%23fff' stroke='%231c5791' stroke-width='1.6'/%3E%3C/svg%3E");
+    content: "";
+    position: absolute;
+    inset: -0.375rem;
+    pointer-events: none;
+    background:
+      var(--grip) 0 0,
+      var(--grip) 100% 0,
+      var(--grip) 0 100%,
+      var(--grip) 100% 100%;
+    background-size: 0.6875rem 0.6875rem;
+    background-repeat: no-repeat;
+  }
+
+  .view {
+    position: relative;
+    overflow: clip;
+    aspect-ratio: 4 / 3;
+    background: #fff;
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: var(--origin);
+  }
+
+  img:not(.still) {
+    display: none;
+  }
+
+  /* The licence line of the map, in the corner like on any web map. */
+  .credit {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 0.125rem 0.625rem 0.125rem 0.5rem;
+    background: rgb(255 255 255 / 0.85);
+    color: var(--text);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .view:not(.play) {
+        view-timeline: --scene block;
+        /* From "fully visible" to "a bit above the middle". */
+        --start: 30%;
+        --travel: 36%;
+      }
+
+      .view:not(.play) img {
+        --appear: calc(var(--start) + var(--at) * var(--travel));
+        display: block;
+        animation:
+          zoom-in linear both,
+          appear linear both;
+        animation-timeline: --scene;
+        animation-range:
+          cover var(--start) cover calc(var(--start) + var(--travel)),
+          cover var(--appear) cover calc(var(--appear) + 2%);
+      }
+
+      .view:not(.play) img.first {
+        animation-name: zoom-in, none;
+      }
+
+      .reverse img {
+        animation-direction: reverse;
+      }
+    }
+  }
+
+  /* `play`: the script sets `ready` (first frame) and then `playing`.
+     `--p` goes from 0 to 1, and every frame works out its size and opacity
+     from it. */
+  @property --p {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  .ready {
+    --p: 0;
+  }
+
+  .ready img {
+    display: block;
+    scale: calc(pow(var(--end), var(--p)) / var(--zoom));
+    /* Fully there when the zoom reaches the frame's own level. */
+    opacity: clamp(0, calc((var(--p) - var(--at)) / 0.04 + 1), 1);
+  }
+
+  .ready img.first {
+    opacity: 1;
+  }
+
+  /* The frame with something selected follows when the zoom is done. */
+  .ready img.after {
+    opacity: 0;
+  }
+
+  .playing {
+    animation: play 2.8s cubic-bezier(0.5, 0, 0.2, 1) both;
+  }
+
+  .playing img.after {
+    animation: appear 0.4s 3s both;
+    opacity: 1;
+  }
+
+  @keyframes play {
+    from {
+      --p: 0;
+    }
+    to {
+      --p: 1;
+    }
+  }
+
+  /* end ^ progress, so the zoom feels even. */
+  @keyframes zoom-in {
+    0%,
+    5% {
+      scale: calc(1 / var(--zoom));
+    }
+    15% {
+      scale: calc(pow(var(--end), 0.125) / var(--zoom));
+    }
+    25% {
+      scale: calc(pow(var(--end), 0.25) / var(--zoom));
+    }
+    35% {
+      scale: calc(pow(var(--end), 0.375) / var(--zoom));
+    }
+    45% {
+      scale: calc(pow(var(--end), 0.5) / var(--zoom));
+    }
+    55% {
+      scale: calc(pow(var(--end), 0.625) / var(--zoom));
+    }
+    65% {
+      scale: calc(pow(var(--end), 0.75) / var(--zoom));
+    }
+    75% {
+      scale: calc(pow(var(--end), 0.875) / var(--zoom));
+    }
+    85%,
+    100% {
+      scale: calc(var(--end) / var(--zoom));
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  // Plays the zoom once, as soon as most of the picture is on screen.
+  const views = document.querySelectorAll<HTMLElement>(".view.play");
+  const canPlay =
+    views.length > 0 &&
+    "IntersectionObserver" in window &&
+    "registerProperty" in CSS &&
+    CSS.supports("scale", "calc(pow(2, 0.5) / 2)") &&
+    matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+  if (canPlay) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          observer.unobserve(target);
+          const frames = [...target.querySelectorAll("img")];
+          Promise.all(frames.map((img) => img.decode().catch(() => {}))).then(
+            () => target.classList.add("playing"),
+          );
+        }
+      },
+      { threshold: 0.6 },
+    );
+
+    for (const view of views) {
+      view.classList.add("ready");
+      observer.observe(view);
+    }
+  }
+</script>

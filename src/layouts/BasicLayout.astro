@@ -1,165 +1,73 @@
 ---
-import { LINKS } from '../lib/constants';
+import "../styles/global.css";
+import interUrl from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url";
+import { LINKS } from "../lib/constants";
 
 interface Props {
   title: string;
   description: string;
-  page?: "travel" | "blog";
-  slug?: string | undefined;
-  frontmatter?: {
-    file: string;
-    url: string | undefined;
-  } & {
-    title: string;
-    description: string;
-    pubDate: string;
-    minutesRead: string;
-  };
+  lang?: string;
+  noindex?: boolean;
 }
 
-const { title, description, page, slug, frontmatter } = Astro.props;
-const image = `${Astro.url.origin}/me.png"`
-  // page === "travel"
-  //   ? `${Astro.url.origin}/globe_preview.webp"`
-  //   : `${Astro.url.origin}/og-image.png`;
+const { title, description, lang = "en", noindex = false } = Astro.props;
+const site = "https://fuzzyma.de";
+const canonical = new URL(Astro.url.pathname, site).href;
+const image = `${site}/og-image.png`;
 
-const schema =
-  page !== "blog"
-    ? {
-        "@context": "http://schema.org",
-        "@type": "Person",
-        name: "Ulrich-Matthias Schäfer",
-        url: "https://fuzzyma.de",
-        sameAs: [
-            LINKS.linkedin,
-            LINKS.github,
-            LINKS.twitter
-        ],
-        image: "https://fuzzyma.de/me.png",
-        jobTitle: "Freelance Frontend Developer",
-        worksFor: {
-          "@type": "Organization",
-          name: "Self-Employed",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Germany",
-            addressCountry: "DE",
-          },
-        },
-        nationality: {
-          "@type": "Country",
-          name: "Germany",
-        },
-      }
-    : {
-        "@context": "http://schema.org",
-        "@type": "BlogPosting",
-        mainEntityOfPage: {
-          "@type": "WebPage",
-          "@id": `https://fuzzyma.de/blog/${slug}`,
-        },
-        headline: frontmatter?.title || title,
-        description: frontmatter?.description || title,
-        image: "https://fuzzyma.de/me.png", //TODO: dynamic
-        author: {
-          "@type": "Person",
-          name: "Ulrich-Matthias Schäfer",
-          url: "https://fuzzyma.de",
-          sameAs: [
-            LINKS.linkedin,
-            LINKS.github,
-            LINKS.twitter
-          ],
-        },
-        publisher: {
-          "@type": "Organization",
-          name: "Ulrich-Matthias Schäfer",
-          logo: {
-            "@type": "ImageObject",
-            url: "https://fuzzyma.de/me.png",
-          },
-        },
-        datePublished: frontmatter?.pubDate || new Date().toISOString(),
-        dateModified: frontmatter?.pubDate || new Date().toISOString(),
-      };
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Ulrich-Matthias Schäfer",
+  url: site,
+  image: `${site}/profile/profile.jpg`,
+  jobTitle: "Product Engineer",
+  description:
+    "I find work nobody wants to do - and make software do it. Maintainer of SVG.js.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Berlin",
+    addressCountry: "DE",
+  },
+  sameAs: [LINKS.linkedin, LINKS.github, LINKS.bluesky, LINKS.twitter],
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <meta name="generator" content={Astro.generator} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="/favicon/sitemap-index.xml" />
-    <!-- Basic OG tags for sharing your website's content on platforms like Facebook and LinkedIn -->
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0c1421" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href={interUrl}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url.origin} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta
-      property="og:image"
-      content={image || "https://fuzzyma.de/me.png"}
+      property="og:image:alt"
+      content="Contact card: Ulrich-Matthias Schäfer, Product Engineer and maintainer of SVG.js. mail@fuzzyma.de, linkedin.com/in/ulima, github.com/Fuzzyma"
     />
-    <!-- Basic Twitter Card tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta
-      name="twitter:image"
-      content={image || "https://fuzzyma.de/me.png"}
-    />
 
-    <link rel="preconnect" href="https://cdn.fontshare.com" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
-  <body
-    class="bg-darkslate-700 md:h-screen flex flex-col justify-center items-center"
-  >
-    <slot name="loader" />
+  <body>
     <slot />
   </body>
 </html>
-
-<style is:global>
-  @font-face {
-    font-family: "CabinetGrotesk";
-    src: url("/fonts/CabinetGrotesk-Variable.ttf") format("truetype-variations");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-    font-weight: 100 1000;
-  }
-  @font-face {
-    font-family: "Satoshi";
-    src: url("/fonts/Satoshi-Variable.ttf") format("truetype-variations");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-    font-weight: 100 1000;
-  }
-
-  body {
-    margin: 0;
-    font-family: "Satoshi", sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: "Cabinet Grotesk", sans-serif;
-  }
-  p {
-    font-family: "Satoshi";
-  }
-
-  b {
-    font-weight: 700 !important;
-  }
-</style>

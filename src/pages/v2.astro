@@ -1,0 +1,763 @@
+---
+// A calmer, more compact version of the homepage, to compare with `/`.
+// Same content. Not linked anywhere and not indexed.
+import BasicLayout from "../layouts/BasicLayout.astro";
+import Blueprint from "../components/site/Blueprint.astro";
+import ClientName from "../components/site/ClientName.astro";
+import Curve from "../components/site/Curve.astro";
+import SiteFooter from "../components/site/SiteFooter.astro";
+import ZoomScene from "../components/site/ZoomScene.astro";
+import { Icon } from "astro-icon/components";
+import { LINKS } from "../lib/constants";
+import {
+  edgeLogo,
+  moreWork,
+  pullRequests,
+  seatFrames,
+  svgjsNumbers,
+  tixityLogo,
+  treeFrames,
+  treeLogo,
+} from "../lib/home";
+
+export const prerender = true;
+
+const title =
+  "Ulrich-Matthias Schäfer | Product Engineer and maintainer of SVG.js";
+const description =
+  "I find work nobody wants to do - and make software do it. Product Engineer in Berlin and maintainer of SVG.js.";
+---
+
+<BasicLayout title={title} description={description} noindex>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <nav class="wrap" aria-label="Main">
+      <a class="home" href="/v2" aria-current="page">fuzzyma.de</a>
+      <ul>
+        <li><a href="#open-source">Open source</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="hero on-dark">
+    <Curve />
+    <div class="wrap row">
+      <img
+        class="portrait"
+        src="/profile/profile-560.webp"
+        srcset="/profile/profile-560.webp 840w, /profile/profile-1000.webp 1500w"
+        sizes="26rem"
+        width="1500"
+        height="1000"
+        alt="Ulrich-Matthias Schäfer"
+        fetchpriority="high"
+      />
+      <div class="hero-text">
+        <h1>Ulrich-Matthias Schäfer</h1>
+        <p class="tagline">From idea to working product.</p>
+        <p class="lead">
+          Product Engineer and maintainer of <a href="#open-source">SVG.js</a>.
+          I find work nobody wants to do - and make software do it 🤓
+        </p>
+        <div class="actions">
+          <a class="button" href={LINKS.booking}>Tell me about your idea</a>
+          <a href={LINKS.linkedin}>
+            <Icon name="ri:linkedin-box-fill" />LinkedIn
+          </a>
+          <a href={LINKS.github}><Icon name="ri:github-fill" />GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="row about" aria-label="About">
+      <p class="place">Berlin, Germany</p>
+      <div class="text">
+        <p>
+          I get annoyed easily. Turns out that's a pretty good skill for
+          building products.
+        </p>
+        <p>
+          A task that eats up whole days? A form only lawyers understand? I want
+          to know why it's like that. And then I build something better.
+        </p>
+      </div>
+    </section>
+
+    <section class="row" id="open-source" aria-labelledby="oss-title">
+      <h2 id="oss-title">I've been maintaining SVG.js since 2014</h2>
+      <div>
+        <div class="svgjs">
+          <svg viewBox="0 0 326 326" aria-hidden="true">
+            <rect
+              width="230"
+              height="230"
+              x="48"
+              y="48"
+              fill="#f06"
+              transform="rotate(45 163 163)"></rect>
+            <g stroke="#fff" stroke-width="5" fill="none">
+              <path
+                d="M163 70 C 70 163 256 163 163 256"
+                stroke-width="13"
+                stroke-linecap="round"></path>
+              <path d="M163 70L70 163M256 163L163 256"></path>
+              <circle r="6" cx="70" cy="163" fill="#f06"></circle>
+              <circle r="6" cx="256" cy="163" fill="#f06"></circle>
+            </g>
+          </svg>
+          <div>
+            <p>The lightweight library for manipulating and animating SVG.</p>
+            <p class="links">
+              <a href="https://svgjs.dev">svgjs.dev</a>
+              <a href="https://github.com/svgdotjs/svg.js">SVG.js on GitHub</a>
+            </p>
+          </div>
+        </div>
+        <dl>
+          {
+            svgjsNumbers.map(({ value, label }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <h3>Some of my merged PRs</h3>
+        <ul class="prs">
+          {
+            pullRequests.map(({ project, logo, text, url }) => (
+              <li>
+                <a href={url}>
+                  <img src={logo} width="20" height="20" alt="" loading="lazy" />
+                  {project}
+                </a>
+                <span>{text}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <h3 class="e18e">
+          <img
+            src="/logos/oss/e18e.svg"
+            width="24"
+            height="24"
+            alt=""
+            loading="lazy"
+          />
+          e18e
+        </h3>
+        <p class="text">
+          I am part of the <a href="https://e18e.dev">e18e community</a>. They
+          clean up and speed up the JavaScript ecosystem. I also
+          <a
+            href="https://gitnation.com/contents/de-bloating-the-web-the-ecosystem-perfomance-initiative-e18e"
+            >talked about it at JSNation</a
+          >.
+        </p>
+      </div>
+    </section>
+
+    <section class="row" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">A few things I built with and for clients</h2>
+      <div>
+        <article class="project">
+          <div>
+            <h3>
+              <ClientName
+                name="tixity"
+                url="https://www.tixity.com"
+                logo={tixityLogo}
+              />
+            </h3>
+            <p>
+              Seat maps for a ticketing system. Organizers set up their venue
+              and prices, buyers pick their seat right on the map.
+            </p>
+            <p>
+              I led the frontend. The map is rendered with WebGL and handles
+              thousands of seats.
+            </p>
+          </div>
+          <ZoomScene
+            frames={seatFrames}
+            origin="80% 50%"
+            width={1600}
+            height={1200}
+            alt="Seatmap of an arena, zoomed in until the single seats are visible. A group of seats next to each other is selected."
+          />
+        </article>
+
+        <article class="project">
+          <div>
+            <h3>
+              <ClientName name="Tree-D" url="https://tree-d.io" logo={treeLogo} />
+            </h3>
+            <p class="client">
+              Helmholtz Centre for Environmental Research (UFZ)
+            </p>
+            <p>
+              A dashboard for a forest simulation model. Forest owners see their
+              forest on a map, down to the single tree, plan measures like
+              felling and compare how the forest develops over the years.
+            </p>
+            <p>
+              I built the prototype that later became the product. I also moved
+              the backend from PHP to Go and made the map fast enough to handle
+              all those trees.
+            </p>
+          </div>
+          <ZoomScene
+            frames={treeFrames}
+            origin="55.208% 48.016%"
+            width={1280}
+            height={960}
+            alt="Map of a forest next to a village, zoomed in until the single trees are visible. Every circle is a tree crown, coloured by species. A few trees are marked for felling."
+          >
+            <Fragment slot="credit">
+              &copy; <a href="https://www.openstreetmap.org/copyright"
+                >OpenStreetMap contributors</a
+              >
+            </Fragment>
+          </ZoomScene>
+        </article>
+
+        <article class="project">
+          <div>
+            <h3>
+              <ClientName
+                name="Estimating Edge"
+                url="https://www.estimatingedge.com"
+                logo={edgeLogo}
+              />
+            </h3>
+            <p>
+              A web app for construction estimates. You upload a blueprint,
+              measure right on top of it and see all measurements and estimates
+              in one place.
+            </p>
+            <p>
+              I led the frontend and worked on the drawing and measuring tools.
+            </p>
+          </div>
+          <div class="drawing"><Blueprint /></div>
+        </article>
+
+        <div class="more">
+          {
+            moreWork.map(({ name, url, logo, text }) => (
+              <article>
+                <h3>
+                  <ClientName name={name} url={url} logo={logo} />
+                </h3>
+                <p>{text}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="annoyed-title">
+      <h2 id="annoyed-title">
+        And then there is the stuff I build because something annoyed me
+      </h2>
+      <ul class="text side">
+        <li>
+          <strong>A crawler that ranks flat listings,</strong> because I didn't
+          wanna press F5 every 15min
+        </li>
+        <li>
+          <strong>An app for sorting photos</strong> that even my mum can use
+          (hopefully - tbd)
+        </li>
+        <li>
+          <strong>A bunch of little bots</strong> that do the boring parts of my
+          day
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="how-title">
+      <h2 id="how-title">I won't just take your ticket and type it down.</h2>
+      <div class="text">
+        <p>
+          I ask why, I have opinions and I'll tell you when I think we are
+          building the wrong thing. (I also know when I've lost a fight.)
+        </p>
+        <p>
+          And AI? Yes, I use it a lot. But if a small boring script does the job,
+          you get the small boring script.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div class="on-dark close">
+    <section class="wrap row contact" id="contact" aria-labelledby="contact-title">
+      <img
+        src="/profile/profile_smile-560.webp"
+        width="1500"
+        height="1000"
+        loading="lazy"
+        alt="Ulrich-Matthias Schäfer, smiling"
+      />
+      <div>
+        <h2 id="contact-title">
+          You have an idea that should be real by now? Or something that annoys
+          you every single day?
+        </h2>
+        <div class="actions">
+          <a class="button" href={LINKS.booking}>Tell me about it</a>
+          <a href={LINKS.email}>mail@fuzzyma.de</a>
+        </div>
+      </div>
+    </section>
+    <SiteFooter />
+  </div>
+</BasicLayout>
+
+<style>
+  .wrap,
+  .close :global(footer) {
+    max-width: 66rem;
+  }
+
+  /* One grid for the whole page: headings and portrait left, content right. */
+  .row {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 1.25rem 3.5rem;
+  }
+
+  .text {
+    max-width: 38rem;
+  }
+
+  h2 {
+    font-size: 1.1875rem;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  p + p {
+    margin-top: 0.75rem;
+  }
+
+  main,
+  main p {
+    font-size: 1rem;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  /* Top bar */
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--ink-2);
+    color: var(--on-dark);
+    border-bottom: 1px solid rgb(128 166 204 / 0.25);
+  }
+
+  .bar nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .bar ul {
+    display: flex;
+    gap: clamp(0.875rem, 3vw, 1.75rem);
+  }
+
+  .bar a {
+    display: inline-block;
+    padding-block: 0.5rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .bar a:hover {
+    text-decoration: underline;
+  }
+
+  .bar :focus-visible {
+    outline-color: var(--pale);
+  }
+
+  section[id] {
+    scroll-margin-top: 4.25rem;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow-x: clip;
+  }
+
+  /* Comes in from the right here, where there is no text. */
+  .hero :global(.curve) {
+    inset: 0 0 auto auto;
+    width: min(38vw, 36rem);
+    transform: scaleX(-1);
+  }
+
+  .hero .wrap {
+    position: relative;
+    align-items: end;
+    pointer-events: none;
+  }
+
+  .hero :is(a, h1, p) {
+    pointer-events: auto;
+  }
+
+  .portrait {
+    width: 100%;
+    height: auto;
+    margin-bottom: -3.5rem;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 46.5% 50%;
+    border-radius: 0.5rem;
+  }
+
+  .hero-text {
+    padding-block: 4.5rem 2.75rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+    letter-spacing: -0.018em;
+  }
+
+  .tagline {
+    margin-top: 0.25rem;
+    font-size: 1.1875rem;
+    color: var(--pale);
+  }
+
+  .lead {
+    margin-top: 1rem;
+    max-width: 34rem;
+    color: var(--on-dark-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .actions .button {
+    min-height: 2.625rem;
+    padding: 0.5rem 1.125rem;
+  }
+
+  .actions a:not(.button) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+    font-weight: 500;
+    text-decoration-color: var(--line);
+  }
+
+  .actions :global(svg) {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  /* Sections */
+  main > .row {
+    padding-block: 3rem;
+  }
+
+  main > .row + .row {
+    border-top: 1px solid var(--rule);
+  }
+
+  main > .about {
+    padding-top: 2.5rem;
+  }
+
+  .place {
+    padding-top: 1.75rem;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  /* Open source */
+  .svgjs {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .svgjs svg {
+    flex: none;
+    width: 4.5rem;
+    height: auto;
+    margin-left: -0.5rem;
+  }
+
+  .svgjs .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin-top: 0.25rem;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+  }
+
+  dl div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 0.875rem 1.125rem;
+    border-radius: 0.5rem;
+    background: var(--mist);
+  }
+
+  dt {
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  #open-source h3 {
+    margin-top: 2rem;
+  }
+
+  #open-source h3 + p {
+    margin-top: 0.375rem;
+  }
+
+  .prs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem 2rem;
+    margin-top: 0.625rem;
+  }
+
+  .e18e {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .e18e img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .prs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 500;
+  }
+
+  .prs img {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    object-fit: contain;
+  }
+
+  .prs span {
+    display: block;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  /* Work */
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    gap: 1.25rem 2.5rem;
+    align-items: start;
+  }
+
+  .project + .project {
+    margin-top: 2.75rem;
+  }
+
+  .project h3 + p,
+  .more h3 + p {
+    margin-top: 0.5rem;
+  }
+
+  .project h3 + .client {
+    margin-top: 0;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  /* Looks like a selected shape in a vector editor, same as the maps. */
+  .drawing {
+    position: relative;
+    border: 1px solid var(--line);
+  }
+
+  .drawing::after {
+    --grip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='1' y='1' width='8' height='8' fill='%23fff' stroke='%231c5791' stroke-width='1.6'/%3E%3C/svg%3E");
+    content: "";
+    position: absolute;
+    inset: -0.375rem;
+    pointer-events: none;
+    background:
+      var(--grip) 0 0,
+      var(--grip) 100% 0,
+      var(--grip) 0 100%,
+      var(--grip) 100% 100%;
+    background-size: 0.6875rem 0.6875rem;
+    background-repeat: no-repeat;
+  }
+
+  .more {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 2.5rem;
+    margin-top: 2.75rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* Side projects */
+  .side li + li {
+    margin-top: 0.625rem;
+  }
+
+  .side strong {
+    font-weight: 600;
+  }
+
+  /* Contact */
+  .contact {
+    align-items: center;
+    padding-block: 3rem;
+  }
+
+  .contact img {
+    width: 8rem;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 47.5% 30%;
+    border-radius: 0.5rem;
+  }
+
+  .contact h2 {
+    max-width: 34rem;
+  }
+
+  @media (max-width: 56rem) {
+    .row {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      gap: 1.25rem 2rem;
+    }
+
+    .project {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project > :global(:last-child) {
+      max-width: 28rem;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .row,
+    .more,
+    .prs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero .wrap {
+      padding-top: 2rem;
+    }
+
+    .hero :global(.curve) {
+      width: 58vw;
+    }
+
+    .hero .actions {
+      column-gap: 1.125rem;
+    }
+
+    .hero .button {
+      padding-inline: 0.875rem;
+    }
+
+    .portrait {
+      width: 7rem;
+      margin-bottom: 0;
+      aspect-ratio: 1;
+    }
+
+    .hero-text {
+      padding-block: 0 2.25rem;
+    }
+
+    .place {
+      display: none;
+    }
+
+    main > .row {
+      padding-block: 2.25rem;
+    }
+
+    dl {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+
+    dl div {
+      padding-block: 0.625rem;
+    }
+
+    .contact img {
+      width: 6rem;
+    }
+  }
+</style>

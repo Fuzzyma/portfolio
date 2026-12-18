@@ -97,8 +97,8 @@ async function generateQrCode() {
       width: 400,
       margin: 2,
       color: {
-        dark: "#f5f5f0",
-        light: "#090b10",
+        dark: "#0c1421",
+        light: "#ffffff",
       },
       errorCorrectionLevel: "M",
     });
@@ -214,131 +214,89 @@ watch(vcardString, () => {
 
 <style scoped>
 .vcard-widget {
-  max-width: 560px;
-  margin: 0 auto;
-}
-
-.qr-wrap {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 48px;
+  display: grid;
+  grid-template-columns: 20rem minmax(0, 1fr);
+  gap: 2.5rem clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
 }
 
 .qr-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 280px;
-  height: 280px;
-  border-radius: 10px;
-  border: 1px solid rgba(201, 162, 39, 0.15);
-  background: rgba(255, 255, 255, 0.025);
-}
-
-@media (min-width: 640px) {
-  .qr-box {
-    width: 320px;
-    height: 320px;
-  }
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 20rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #ffffff;
 }
 
 .qr-img {
   width: 100%;
   height: 100%;
-  border-radius: 10px;
 }
 
 .qr-msg {
-  font-size: 0.875rem;
-  color: #a8a29e;
   margin: 0;
-}
-
-.qr-msg.dim {
-  color: #525252;
+  font-size: 0.9375rem;
+  color: var(--muted);
 }
 
 .groups {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
+  display: grid;
+  gap: 2rem;
+  max-width: 36rem;
 }
 
 .group {
-  border: none;
-  padding: 0;
+  min-width: 0;
   margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .group-legend {
-  font-family: monospace;
-  font-size: 0.8rem;
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.0625rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #c9a227;
-  margin-bottom: 12px;
-  display: block;
-}
-
-.group-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 
 .vcard-row {
   display: flex;
-  cursor: pointer;
   align-items: center;
-  gap: 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(201, 162, 39, 0.1);
-  padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.025);
-  transition:
-    border-color 0.3s ease,
-    background 0.3s ease;
-  user-select: none;
-}
-
-.vcard-row:hover {
-  border-color: rgba(201, 162, 39, 0.3);
-  background: rgba(255, 255, 255, 0.04);
+  gap: 1rem;
+  min-height: 3rem;
+  padding-block: 0.5rem;
+  border-top: 1px solid rgb(128 166 204 / 0.28);
+  cursor: pointer;
 }
 
 .row-label {
   flex: 1;
-  font-size: 0.95rem;
-  font-weight: 300;
-  color: #f5f5f0;
+  min-width: 0;
+  color: var(--on-dark-muted);
+  transition: color 0.15s ease;
+}
+
+.vcard-row:hover .row-label,
+.vcard-row:has(:checked) .row-label {
+  color: var(--on-dark);
 }
 
 .vcard-checkbox {
-  height: 20px;
-  width: 20px;
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0;
+  color-scheme: dark;
+  accent-color: var(--pale);
   cursor: pointer;
-  appearance: none;
-  border-radius: 4px;
-  border: 1px solid rgba(201, 162, 39, 0.25);
-  background: transparent;
-  transition:
-    border-color 0.2s,
-    background-color 0.2s;
-  flex-shrink: 0;
 }
 
-.vcard-checkbox:checked {
-  border-color: #c9a227;
-  background-color: #c9a227;
-  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%23090b10' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.vcard-checkbox:focus-visible {
-  outline: 2px solid #c9a227;
-  outline-offset: 2px;
+@media (max-width: 47.99rem) {
+  .vcard-widget {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>
